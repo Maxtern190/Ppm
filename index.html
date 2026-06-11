@@ -1,0 +1,427 @@
+<!-- FILE NAME : index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Pari ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:linear-gradient(-45deg,#ff9ec4,#ffd1dc,#ffc0cb,#ffe6f2);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.slide{
+display:none;
+position:absolute;
+width:100%;
+height:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:30px;
+animation:fade 1s;
+}
+
+.active{
+display:flex;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:30px;
+max-width:850px;
+box-shadow:0 0 40px rgba(255,255,255,.4);
+color:white;
+}
+
+h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+p{
+font-size:23px;
+line-height:1.8;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4d8d;
+font-size:18px;
+cursor:pointer;
+margin-top:25px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+}
+
+#musicBox{
+position:fixed;
+top:20px;
+right:20px;
+background:rgba(255,255,255,.15);
+padding:20px;
+border-radius:20px;
+backdrop-filter:blur(20px);
+box-shadow:0 0 20px white;
+color:white;
+z-index:100;
+}
+
+#noBtn{
+position:absolute;
+}
+
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="musicBox">
+🎵 Romantic Music
+<br><br>
+<button onclick="playMusic()">Play ❤️</button>
+</div>
+
+
+<!-- Slide 1 -->
+
+<div class="slide active">
+<div class="card">
+
+<h1>💌 For Pari ❤️</h1>
+
+<p>
+There is something special I want to tell you...
+</p>
+
+<button onclick="nextSlide()">
+Open My Heart ❤️
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 2 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>🌷 Hey Baby</h1>
+
+<p>
+Out of all the people I've met,
+you became my favorite person.
+</p>
+
+<button onclick="nextSlide()">
+Continue 💖
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 3 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>🌹 Your Smile</h1>
+
+<p>
+Your smile can make even the hardest day beautiful.
+</p>
+
+<button onclick="nextSlide()">
+Next ✨
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 4 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>💕 Your Presence</h1>
+
+<p>
+Talking to you is honestly one of my favorite parts of the day.
+</p>
+
+<button onclick="nextSlide()">
+Continue 🌸
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 5 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>🍝 Little Promise</h1>
+
+<p>
+And yes...
+I'll happily cook for you someday ❤️
+</p>
+
+<button onclick="nextSlide()">
+Next 🌷
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 6 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>😘 Virtual Kiss</h1>
+
+<img
+src="https://media.tenor.com/F7D7Zx0w4tEAAAAC/couple-love.gif"
+width="350"
+style="border-radius:25px;box-shadow:0 0 25px pink;">
+
+<p style="margin-top:20px">
+Sending you a cute virtual kiss ❤️
+</p>
+
+<button onclick="nextSlide()">
+Aww 🥺
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 7 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>🌹 A Little Secret</h1>
+
+<p>
+
+No matter how busy life gets...
+
+Seeing your message always makes me smile.
+
+And honestly...
+
+I love having you in my life ❤️
+
+</p>
+
+<button onclick="nextSlide()">
+Continue 💖
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 8 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>💍 Question</h1>
+
+<p>
+Will you stay with me forever? ❤️
+</p>
+
+<button onclick="showFinal()">
+Yes 💖
+</button>
+
+<button id="noBtn">
+No 😏
+</button>
+
+</div>
+</div>
+
+
+<!-- Slide 9 -->
+
+<div class="slide">
+<div class="card">
+
+<h1>❤️ Pari ❤️</h1>
+
+<p>
+
+Thank you for your love...
+
+Thank you for your smile...
+
+Thank you for your care...
+
+And thank you for making my world more beautiful.
+
+I promise to keep loving you,
+making you smile,
+
+and yes...
+
+I'll happily cook for you too 😌🍝❤️
+
+Forever Yours,
+
+<br><br>
+
+Ajvesh 🌹
+
+</p>
+
+</div>
+</div>
+
+
+
+<script>
+
+let slides=document.querySelectorAll(".slide");
+let current=0;
+
+function nextSlide(){
+
+slides[current].classList.remove("active");
+
+current++;
+
+if(current<slides.length){
+slides[current].classList.add("active");
+}
+
+}
+
+function showFinal(){
+
+slides[current].classList.remove("active");
+
+slides[8].classList.add("active");
+
+}
+
+
+function playMusic(){
+
+document.getElementById("bgMusic").play();
+
+}
+
+
+/* Running No button */
+
+let noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+
+});
+
+
+/* Floating Hearts */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML=["💖","💕","❤️","🌸","✨"][Math.floor(Math.random()*5)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},300);
+
+</script>
+
+</body>
+</html>
